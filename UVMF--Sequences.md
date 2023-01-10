@@ -63,7 +63,8 @@ We add all the created sequence.sv file under the pragma_begin end in add_in_pkg
    // UVMF_CHANGE_ME : When adding new interface sequences to the src directory
 ```
 So in order to access the above class of sequence, we need to create an object for it and start the sequence. So we move to **project_bench**
-**(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/)**. Here we create another file **add_fixed_sequence.sv** in which we create handle for sequence which we created in interface package(i.e handle for **add_in_fixed_sequence.sv**) and we start the sequence.
+**(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/)**. Here we create another file **add_fixed_sequence.sv** in which we create handle for sequence which we created in interface package(i.e handle for **add_in_fixed_sequence.sv**) and we start the sequence.  
+
 **code snippet**
 ```
 `ifndef __ADD_FIXED_SEQUENCE
@@ -97,6 +98,50 @@ endclass : add_fixed_sequence
 `endif
 ```
 
-Now we include the above file in the package file of **add_ben_sequences.sv ****(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences)**  
+Now we include the above file in the package file of **add_ben_sequences.sv** 
+**(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences)**  
 
+Now we direct to path - **UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/src** and we create files for every sequence for both which are auto-generated (add_in_random_sequence.sv) and our own created sequence (add_in_fixed_sequence.sv) which is shown in the below fig.    
+
+**code snippet:**  
+```
+`ifndef __ADD_FIXED_TEST
+`define __ADD_FIXED_TEST
+
+`include "uvm_macros.svh"
+
+class add_fixed_test extends test_top;
+
+  `uvm_component_utils(add_fixed_test)
+
+  function new(string name = "add_fixed_test", uvm_component parent = null );
+    super.new(name, parent);
+  endfunction : new
+
+
+  virtual function void build_phase(uvm_phase phase );
+    add_ben_bench_sequence_base::type_id::set_type_override(add_fixed_sequence #(4)::get_type());
+    super.build_phase(phase);
+  endfunction : build_phase 
+
+endclass : add_fixed_test
+
+`endif
+```
+
+Here we are overriding it with our created sequence handle so that it will not run the auto-generated sequences which are present in **add_ben_bench_sequence_base.svh** (located at UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_ben_bench_sequence_base.svh)  
+
+we need to add our created sequence handle in that file **(add_ben_bench_sequence_base.svh)**
+
+fig-
+
+
+Now include your sequence file in the test_package (add_ben_tests_pkg.sv which is located at UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/add_ben_tests_pkg.sv)    
+
+**code snippet:**
+```
+ // pragma uvmf custom package_item_additional begin
+   `include "src/add_fixed_test.sv"
+  // UVMF_CHANGE_ME : When adding new tests to the src directory
+```
 
