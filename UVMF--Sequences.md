@@ -4,8 +4,8 @@
 
 ![seq1 drawio](https://user-images.githubusercontent.com/110447489/211468162-252b267e-b86d-4fe3-b11f-036c78606abd.png)  
   
-* Under the src file we can create the other sequence.
-Here we create the **add_in_fixed_sequence.sv**.In this sequence we give the fixed value of input.  
+* Under the src file we can create our own sequences.
+Here we created **add_in_fixed_sequence.sv**.In this sequence we gave the fixed value of input.  
 
 **Code snippet of fixed_sequence**
 ```
