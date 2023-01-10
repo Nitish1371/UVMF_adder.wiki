@@ -62,3 +62,41 @@ We add all the created sequence.sv file under the pragma_begin end in add_in_pkg
    `include "src/add_in_fixed_sequence.sv"
    // UVMF_CHANGE_ME : When adding new interface sequences to the src directory
 ```
+So in order to access the above class of sequence, we need to create an object for it and start the sequence. So we move to **project_bench**
+**(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/)**. Here we create another file **add_fixed_sequence.sv** in which we create handle for sequence which we created in interface package(i.e handle for **add_in_fixed_sequence.sv**) and we start the sequence.
+**code snippet**
+```
+`ifndef __ADD_FIXED_SEQUENCE
+`define __ADD_FIXED_SEQUENCE
+
+`include "uvm_macros.svh"
+
+class add_fixed_sequence #(int add_width = 4) extends add_ben_bench_sequence_base;
+
+  `uvm_object_utils(add_fixed_sequence)
+
+  function new(string name = "add_fixed_sequence");
+    super.new(name);
+  endfunction : new
+
+  virtual task body();
+  add_in_agent_fixed_seq = add_in_fixed_sequence#()::type_id::create("add_in_agent_fixed_seq");
+
+  add_in_agent_config.wait_for_reset();
+  add_in_agent_config.wait_for_num_clocks(1);
+  repeat (5)
+begin
+  add_in_agent_fixed_seq.start(add_in_agent_sequencer);
+end
+ // add_in_agent_config.wait_for_num_clocks(50);
+
+endtask
+
+endclass : add_fixed_sequence
+
+`endif
+```
+
+Now we include the above file in the package file of **add_ben_sequences.sv ****(UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences)**  
+
+
